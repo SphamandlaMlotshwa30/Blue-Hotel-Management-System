@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <span class="eyebrow">YOUR COASTAL ESCAPE</span>
+    <h1>Wake up to a<br><em>bluer horizon.</em></h1>
+    <p>Thoughtful rooms, warm service, and the sea just steps away.</p>
+    <a class="button" href="{{ url_for('rooms') }}">Explore rooms <span>→</span></a>
+  </div>
+  <div class="booking-strip">
+    <div><small>DESTINATION</small><strong>Blue Coast</strong></div>
+    <div><small>ARRIVAL</small><strong id="home-checkin">Choose date</strong></div>
+    <div><small>DEPARTURE</small><strong id="home-checkout">Choose date</strong></div>
+    <a href="{{ url_for('rooms') }}">Check availability</a>
+  </div>
+</section>
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow blue">STAY WITH US</span><h2>Rooms made for rest</h2></div><a href="{{ url_for('rooms') }}">View all rooms →</a></div>
+  <div class="room-grid">
+    {% for room in rooms %}<article class="room-card">
+      <div class="room-photo {{ room['image'] }}"><span>{{ room['room_type'] }}</span></div>
+      <div class="room-info"><div><h3>{{ room['name'] }}</h3><p>{{ room['capacity'] }} guests · King bed · Ocean amenities</p></div><div class="price"><small>FROM</small><strong>${{ room['price_per_night']|int }}</strong><small>/ NIGHT</small></div></div>
+      <a class="card-link" href="{{ url_for('book', room_id=room['id']) }}">View room</a>
+    </article>{% endfor %}
+  </div>
+</section>
+{% endblock %}

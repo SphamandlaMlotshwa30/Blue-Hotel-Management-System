@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Blue Hotel{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">B</span><span>BLUE HOTEL</span></a>
+    <div class="nav-links">
+      <a href="{{ url_for('rooms') }}">Rooms</a>
+      {% if user %}
+        <a href="{{ url_for('dashboard') }}">My bookings</a>
+        <a class="nav-login" href="{{ url_for('logout') }}">Sign out</a>
+      {% else %}
+        <a class="nav-login" href="{{ url_for('login') }}">Sign in</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack">
+        {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>{% block content %}{% endblock %}</main>
+  <footer><div><strong>BLUE HOTEL</strong><span>Coastal comfort, thoughtfully delivered.</span></div><small>© 2026 Blue Hotel</small></footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

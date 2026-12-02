@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Sign In — Blue Hotel{% endblock %}
+{% block content %}<section class="auth-layout"><div class="auth-photo"></div><div class="auth-panel"><div class="auth-box"><span class="eyebrow blue">WELCOME BACK</span><h1>Sign in to Blue Hotel</h1><p>View and manage your upcoming stays.</p>
+<form method="post" class="form"><label>Email address<input type="email" name="email" value="{{ unverified_email or '' }}" required></label><label>Password<input type="password" name="password" required></label><button class="button full" type="submit">Sign in</button></form>
+{% if unverified_email %}<form method="post" action="{{ url_for('resend_verification') }}" class="resend"><input type="hidden" name="email" value="{{ unverified_email }}"><button type="submit">Resend verification email</button></form>{% endif %}
+<p class="auth-alt">New here? <a href="{{ url_for('register') }}">Create an account</a></p></div></div></section>{% endblock %}
